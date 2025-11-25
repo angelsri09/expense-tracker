@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Expense Tracker — Fullstack</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Expense Tracker</h1>
+
+      <div id="auth-forms">
+        <div class="card" id="login-card">
+          <h2>Sign in</h2>
+          <input id="login-email" placeholder="Email" />
+          <input id="login-password" type="password" placeholder="Password" />
+          <button id="login-button">Sign in</button>
+          <p class="muted">No account? <a href="#" id="show-register">Create one</a> — <a href="#" id="show-forgot">Forgot password?</a></p>
+        </div>
+
+        <div class="card hidden" id="forgot-card">
+          <h2>Reset password</h2>
+          <input id="forgot-email" placeholder="Email" />
+          <button id="forgot-button">Request reset</button>
+          <p class="muted">Have a reset token? <a href="#" id="show-reset">Use token</a></p>
+        </div>
+
+        <div class="card hidden" id="reset-card">
+          <h2>Use reset token</h2>
+          <input id="reset-token" placeholder="Token from email (server logs for demo)" />
+          <input id="reset-new-password" type="password" placeholder="New password (min 6)" />
+          <button id="reset-button">Reset password</button>
+        </div>
+
+        <div class="card hidden" id="register-card">
+          <h2>Register</h2>
+          <input id="reg-name" placeholder="Full name" />
+          <input id="reg-email" placeholder="Email" />
+          <input id="reg-password" type="password" placeholder="Password (min 6)" />
+          <button id="register-button">Create account</button>
+          <p class="muted">Already have account? <a href="#" id="show-login">Sign in</a></p>
+        </div>
+      </div>
+
+      <div id="app" class="hidden">
+        <p>Signed in as <span id="user-name"></span> — <a href="#" id="logout">Sign out</a></p>
+
+        <div class="card">
+          <button id="show-profile" style="margin-bottom:8px;">My profile</button>
+          <div id="profile-card" class="hidden">
+            <h3>Profile</h3>
+            <input id="profile-name" placeholder="Full name" />
+            <input id="profile-email" placeholder="Email" />
+            <input id="profile-password" type="password" placeholder="New password (optional)" />
+            <button id="save-profile">Save</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Add Expense</h3>
+          <input id="title" placeholder="Title" />
+          <input id="amount" type="number" placeholder="Amount" />
+          <input id="date" type="date" />
+          <select id="category">
+            <option value="">Category</option>
+            <option>Food</option>
+            <option>Transport</option>
+            <option>Shopping</option>
+            <option>Bills</option>
+            <option>Other</option>
+          </select>
+          <textarea id="notes" placeholder="Notes (optional)"></textarea>
+          <button id="add-expense">Add expense</button>
+        </div>
+
+        <h3>Your expenses</h3>
+
+        <div class="card">
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:stretch;">
+            <div style="display:flex;gap:8px;align-items:center;">
+              <input id="filter-date" type="date" style="width:200px;" />
+              <select id="filter-category" style="width:120px;">
+              <option value="">All categories</option>
+              <option>Food</option>
+              <option>Transport</option>
+              <option>Shopping</option>
+              <option>Bills</option>
+              <option>Other</option>
+            </select>
+            </div>
+            <div style="display:flex;gap:8px;justify-content:flex-end;">
+              <button id="apply-filters">Apply</button>
+              <button id="clear-filters">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <ul id="expense-list"></ul>
+        <div style="display:flex;justify-content:center;gap:8px;margin-top:8px;align-items:center;">
+          <button id="prev-page">Prev</button>
+          <span id="page-indicator">Page 1</span>
+          <button id="next-page">Next</button>
+        </div>
+      </div>
+
+      <div id="messages"></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
